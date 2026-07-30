@@ -1,0 +1,24 @@
+services:
+  nekadartaniyorsun:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: nekadartaniyorsun-game
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3001
+      SITE_URL: https://nekadartaniyorsun.com.tr
+      ALLOWED_ORIGINS: https://nekadartaniyorsun.com.tr,https://www.nekadartaniyorsun.com.tr
+    expose:
+      - "3001"
+    networks:
+      atify-net:
+        aliases:
+          - nekadartaniyorsun
+
+networks:
+  atify-net:
+    external: true
+    name: atify_atify-net
